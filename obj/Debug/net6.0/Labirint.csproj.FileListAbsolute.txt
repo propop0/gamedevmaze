@@ -1,0 +1,14 @@
+C:\Users\victus\Downloads\labirint\bin\Debug\net6.0\Labirint.exe
+C:\Users\victus\Downloads\labirint\bin\Debug\net6.0\Labirint.deps.json
+C:\Users\victus\Downloads\labirint\bin\Debug\net6.0\Labirint.runtimeconfig.json
+C:\Users\victus\Downloads\labirint\bin\Debug\net6.0\Labirint.dll
+C:\Users\victus\Downloads\labirint\bin\Debug\net6.0\Labirint.pdb
+C:\Users\victus\Downloads\labirint\obj\Debug\net6.0\Labirint.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\victus\Downloads\labirint\obj\Debug\net6.0\Labirint.AssemblyInfoInputs.cache
+C:\Users\victus\Downloads\labirint\obj\Debug\net6.0\Labirint.AssemblyInfo.cs
+C:\Users\victus\Downloads\labirint\obj\Debug\net6.0\Labirint.csproj.CoreCompileInputs.cache
+C:\Users\victus\Downloads\labirint\obj\Debug\net6.0\Labirint.dll
+C:\Users\victus\Downloads\labirint\obj\Debug\net6.0\refint\Labirint.dll
+C:\Users\victus\Downloads\labirint\obj\Debug\net6.0\Labirint.pdb
+C:\Users\victus\Downloads\labirint\obj\Debug\net6.0\Labirint.genruntimeconfig.cache
+C:\Users\victus\Downloads\labirint\obj\Debug\net6.0\ref\Labirint.dll
