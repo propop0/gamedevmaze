@@ -7,39 +7,39 @@ namespace Labirint
     class Program
     {
         // input
-        static int dx = 0;
-        static int dy = 0;
+        static int _dx = 0;
+        static int _dy = 0;
 
-        static (int, int) get_input()
+        static (int, int) GetInput()
         {
             int dx = 0, dy = 0;
-            string? inp = Console.ReadLine();
-            if (inp == null || inp.Length == 0)
+            string? input = Console.ReadLine();
+            if (string.IsNullOrEmpty(input))
             {
                 return (0, 0);
             }
 
-            string[] parts = inp.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+            string[] parts = input.Split(new char[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
             if (parts.Length == 0)
             {
                 return (0, 0);
             }
 
-            string first_symbol = parts[0];
+            string firstSymbol = parts[0];
 
-            if (first_symbol == "W" || first_symbol == "w")
+            if (firstSymbol == "W" || firstSymbol == "w")
             {
                 dy = -1;
             }
-            if (first_symbol == "A" || first_symbol == "a")
+            if (firstSymbol == "A" || firstSymbol == "a")
             {
                 dx = -1;
             }
-            if (first_symbol == "S" || first_symbol == "s")
+            if (firstSymbol == "S" || firstSymbol == "s")
             {
                 dy = 1;
             }
-            if (first_symbol == "D" || first_symbol == "d")
+            if (firstSymbol == "D" || firstSymbol == "d")
             {
                 dx = 1;
             }
@@ -49,14 +49,14 @@ namespace Labirint
 
         static void Main()
         {
-            GameLogic.generate();
-            Renderer.draw();
+            GameLogic.Generate();
+            Renderer.Draw();
 
-            while (!GameLogic.is_end_game())
+            while (!GameLogic.IsEndGame())
             {
-                (dx, dy) = get_input();
-                GameLogic.logic(dx, dy);
-                Renderer.draw();
+                (_dx, _dy) = GetInput();
+                GameLogic.Logic(_dx, _dy);
+                Renderer.Draw();
             }
 
             Console.WriteLine("УИИИИИИИИИ");

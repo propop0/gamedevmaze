@@ -4,114 +4,109 @@ namespace Labirint.Backend
 {
     public static class GameLogic
     {
-        // field
-        public static char[][] field = new char[][] { };
-        public static int width = 10;
-        public static int height = 12;
+        private const int BlockFrequency = 28;
+        private const char DogSymbol = '@';
+        private const int WidthValue = 10;
+        private const int HeightValue = 12;
 
-        public static int block_freq = 28;
+        private static readonly Random Random = new();
 
-        // dog
-        public static char dog = '@';
-        public static int dogX = 0;
-        public static int dogY = 0;
+        private static char[][] _field = Array.Empty<char[]>();
+        private static int _dogX;
+        private static int _dogY;
+        private static int _finishX;
+        private static int _finishY;
+        private static bool _reachedFinish;
 
-        // фініш
-        public static int finishX = 0;
-        public static int finishY = 0;
+        public static char[][] Field => _field;
+        public static int Width => WidthValue;
+        public static int Height => HeightValue;
+        public static int DogX => _dogX;
+        public static int DogY => _dogY;
+        public static char Dog => DogSymbol;
 
-        public static bool reached_finish = false;
-
-        public static void generate_field()
+        public static void GenerateField()
         {
-            field = new char[height][];
-            for (int i = 0; i < height; i++)
+            _field = new char[Height][];
+            for (int y = 0; y < Height; y++)
             {
-                field[i] = new char[width];
-                for (int j = 0; j < width; j++)
+                _field[y] = new char[Width];
+                for (int x = 0; x < Width; x++)
                 {
-                    int rand_num = new Random().Next(0, 100);
-                    if (rand_num < block_freq)
-                    {
-                        field[i][j] = '#';
-                    }
-                    else
-                    {
-                        field[i][j] = '.';
-                    }
+                    int randomValue = Random.Next(0, 100);
+                    _field[y][x] = randomValue < BlockFrequency ? '#' : '.';
                 }
             }
 
-            finishX = new Random().Next(0, width);
-            finishY = new Random().Next(0, height);
-            field[finishY][finishX] = 'Д';
+            _finishX = Random.Next(0, Width);
+            _finishY = Random.Next(0, Height);
+            _field[_finishY][_finishX] = 'Д';
         }
 
-        public static void place_dog()
+        public static void PlaceDog()
         {
-            dogX = new Random().Next(0, width);
-            dogY = new Random().Next(0, height);
+            _dogX = Random.Next(0, Width);
+            _dogY = Random.Next(0, Height);
         }
 
-        public static void generate()
+        public static void Generate()
         {
-            generate_field();
-            place_dog();
+            _reachedFinish = false;
+            GenerateField();
+            PlaceDog();
         }
 
-        public static bool is_end_game()
+        public static bool IsEndGame()
         {
-            return reached_finish;
+            return _reachedFinish;
         }
 
-        public static bool is_walkable(int X, int Y)
+        public static bool IsWalkable(int x, int y)
         {
-            if (field[Y][X] == '#')
+            return _field[y][x] != '#';
+        }
+
+        public static bool CanGoTo(int newX, int newY)
+        {
+            if (newX < 0 || newY < 0 || newX >= Width || newY >= Height)
             {
                 return false;
             }
+
+            if (!IsWalkable(newX, newY))
+            {
+                return false;
+            }
+
             return true;
         }
 
-        public static bool can_go_to(int newX, int newY)
+        public static void GoTo(int newX, int newY)
         {
-            if (newX < 0 || newY < 0 || newX >= width || newY >= height)
-            {
-                return false;
-            }
-            if (!is_walkable(newX, newY))
-            {
-                return false;
-            }
-            return true;
+            _dogX = newX;
+            _dogY = newY;
         }
 
-        public static void go_to(int newX, int newY)
+        public static void TryGoTo(int newX, int newY)
         {
-            dogX = newX;
-            dogY = newY;
-        }
-
-        public static void try_go_to(int newX, int newY)
-        {
-            if (can_go_to(newX, newY))
+            if (CanGoTo(newX, newY))
             {
-                go_to(newX, newY);
+                GoTo(newX, newY);
             }
         }
 
-        public static void check_finish()
+        public static void CheckFinish()
         {
-            if (dogX == finishX && dogY == finishY)
+            if (_dogX == _finishX && _dogY == _finishY)
             {
-                reached_finish = true;
+                _reachedFinish = true;
             }
         }
 
-        public static void logic(int dx, int dy)
+        public static void Logic(int dx, int dy)
         {
-            try_go_to(dogX + dx, dogY + dy);
-            check_finish();
+            TryGoTo(_dogX + dx, _dogY + dy);
+            CheckFinish();
         }
     }
 }

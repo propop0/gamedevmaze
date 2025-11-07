@@ -12,3 +12,4 @@ C:\Users\victus\Downloads\labirint\obj\Debug\net8.0\refint\Labirint.dll
 C:\Users\victus\Downloads\labirint\obj\Debug\net8.0\Labirint.pdb
 C:\Users\victus\Downloads\labirint\obj\Debug\net8.0\Labirint.genruntimeconfig.cache
 C:\Users\victus\Downloads\labirint\obj\Debug\net8.0\ref\Labirint.dll
+C:\Users\victus\Downloads\labirint\obj\Debug\net8.0\Labirint.sourcelink.json

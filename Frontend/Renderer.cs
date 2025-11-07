@@ -5,19 +5,19 @@ namespace Labirint.Frontend
 {
     public static class Renderer
     {
-        public static void draw()
+        public static void Draw()
         {
-            for (int i = 0; i < GameLogic.height; i++)
+            for (int y = 0; y < GameLogic.Height; y++)
             {
-                for (int j = 0; j < GameLogic.width; j++)
+                for (int x = 0; x < GameLogic.Width; x++)
                 {
-                    if (i == GameLogic.dogY && j == GameLogic.dogX)
+                    if (y == GameLogic.DogY && x == GameLogic.DogX)
                     {
-                        Console.Write(GameLogic.dog);
+                        Console.Write(GameLogic.Dog);
                     }
                     else
                     {
-                        Console.Write(GameLogic.field[i][j]);
+                        Console.Write(GameLogic.Field[y][x]);
                     }
                 }
                 Console.WriteLine();
